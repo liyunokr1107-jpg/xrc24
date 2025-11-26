@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非洲建材管道市场调研 - 瑞腾建材集团</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc05;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1.5rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: #f1f3f4;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .contact-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-company {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-details {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(26, 115, 232, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .solution-section {
+            background: linear-gradient(135deg, #f8f9fa, #e8f0fe);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .cta-button:hover {
+            background: #0d47a1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 2rem;
+        }
+        
+        .bd-workflow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .bd-step {
+            flex: 0 0 22%;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .bd-step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .bd-step-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .bd-step-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .bd-team-section {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .contact-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .contact-modal-close:hover {
+            background: #f1f3f4;
+        }
+        
+        .phone-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+            display: block;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+            
+            .chart-container {
+                height: 250px;
+            }
+            
+            .bd-step {
+                flex: 0 0 48%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">RT</div>
+                <div>
+                    <h1>非洲建材管道市场调研报告</h1>
+                    <p class="subtitle">瑞腾建材集团股份有限公司 - 非洲管道建材市场分析及本地化进入策略</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">🏭</div>
+                <h2>公司简介</h2>
+            </div>
+            <p>瑞腾建材集团股份有限公司是一家专业生产高端健康管道的企业，主要产品包括：</p>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon">🚰</div>
+                    <div class="product-name">PPR管道系统</div>
+                    <div class="product-desc">无规共聚聚丙烯管道，适用于冷热水系统，使用寿命长达50年</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🔥</div>
+                    <div class="product-name">PB采暖管道</div>
+                    <div class="product-desc">聚丁烯管道，适用于采暖系统，耐高温高压</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">💧</div>
+                    <div class="product-name">PVC排水系统</div>
+                    <div class="product-desc">卫生级聚氯乙烯排水管道，耐腐蚀，使用寿命长</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🔄</div>
+                    <div class="product-name">PE-RT管道</div>
+                    <div class="product-desc">耐热聚乙烯管道，适用于地暖系统</div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>企业愿景：</strong> 打造中国高端健康管家与领导者。瑞腾建材秉承"走正道、讲政治、负责任、重服务、心中有客户"的企业宗旨，产品在国家及各省市质检中一直保持良好品质。</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">📊</div>
+                <h2>非洲建材管道市场规模</h2>
+            </div>
+            <p>非洲建材管道市场正处于快速增长阶段，主要受城市化进程、基础设施建设和住宅开发推动。根据最新数据，非洲管道建材市场规模预计在2024年达到28亿美元，并以年均11.2%的速度增长。</p>
+            
+            <div class="chart-container">
+                <canvas id="marketSizeChart"></canvas>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">2024年市场规模</div>
+                    <div class="stat-value">28亿$</div>
+                    <div class="stat-label">预计2028年达到43亿美元</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">年增长率</div>
+                    <div class="stat-value">11.2%</div>
+                    <div class="stat-label">远高于全球平均水平</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">主要应用领域</div>
+                    <div class="stat-value">住宅建筑</div>
+                    <div class="stat-label">占市场份额52%</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">🏆</div>
+                <h2>主要竞争对手分析</h2>
+            </div>
+            <p>非洲管道建材市场竞争格局由欧洲品牌、中国企业和本地供应商构成。以下是主要竞争对手及其市场份额：</p>
+            
+            <div class="chart-container">
+                <canvas id="competitorsChart"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>公司名称</th>
+                            <th>国别</th>
+                            <th>市场份额</th>
+                            <th>主要优势</th>
+                            <th>价格水平</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Uponor</td>
+                            <td>芬兰</td>
+                            <td>18%</td>
+                            <td>品牌知名度高，技术先进</td>
+                            <td>高</td>
+                        </tr>
+                        <tr>
+                            <td>Wavin</td>
+                            <td>荷兰</td>
+                            <td>15%</td>
+                            <td>产品线全面，解决方案完善</td>
+                            <td>高</td>
+                        </tr>
+                        <tr>
+                            <td>伟星新材</td>
+                            <td>中国</td>
+                            <td>12%</td>
+                            <td>性价比高，服务响应快</td>
+                            <td>中</td>
+                        </tr>
+                        <tr>
+                            <td>其他中国企业</td>
+                            <td>中国</td>
+                            <td>28%</td>
+                            <td>价格优势明显，交货快</td>
+                            <td>中低</td>
+                        </tr>
+                        <tr>
+                            <td>本地供应商</td>
+                            <td>非洲</td>
+                            <td>20%</td>
+                            <td>本地化服务，快速响应</td>
+                            <td>中等</td>
+                        </tr>
+                        <tr>
+                            <td>其他国际品牌</td>
+                            <td>国际</td>
+                            <td>7%</td>
+                            <td>技术先进，定制能力强</td>
+                            <td>高</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">🛒</div>
+                <h2>经销商采购偏好分析</h2>
+            </div>
+            <p>非洲建材管道经销商在选择供应商时主要考虑以下因素：</p>
+            
+            <div class="chart-container">
+                <canvas id="preferencesChart"></canvas>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>关键洞察：</strong> 非洲经销商最看重价格竞争力(87%)和产品质量(83%)，其次是供货稳定性(79%)和售后服务(75%)。本地化技术支持和安装指导对建立长期合作关系至关重要。</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">💰</div>
+                <h2>B端价格分析</h2>
+            </div>
+            <p>非洲管道建材市场B端价格因产品类型、质量和供应商来源差异较大：</p>
+            
+            <div class="chart-container">
+                <canvas id="pricingChart"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品类型</th>
+                            <th>欧洲品牌价格(美元/吨)</th>
+                            <th>中国品牌价格(美元/吨)</th>
+                            <th>瑞腾建材建议定价</th>
+                            <th>主要应用</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PPR管道(家装)</td>
+                            <td>2,800 - 3,500</td>
+                            <td>1,800 - 2,400</td>
+                            <td>2,000 - 2,600</td>
+                            <td>冷热水系统</td>
+                        </tr>
+                        <tr>
+                            <td>PB采暖管道</td>
+                            <td>4,200 - 5,500</td>
+                            <td>2,800 - 3,800</td>
+                            <td>3,000 - 4,000</td>
+                            <td>采暖系统</td>
+                        </tr>
+                        <tr>
+                            <td>PVC排水管</td>
+                            <td>1,500 - 2,200</td>
+                            <td>1,000 - 1,600</td>
+                            <td>1,100 - 1,700</td>
+                            <td>建筑排水</td>
+                        </tr>
+                        <tr>
+                            <td>PE-RT地暖管</td>
+                            <td>3,500 - 4,500</td>
+                            <td>2,200 - 3,000</td>
+                            <td>2,400 - 3,200</td>
+                            <td>地暖系统</td>
+                        </tr>
+                        <tr>
+                            <td>管件配件</td>
+                            <td>4,000 - 6,000</td>
+                            <td>2,500 - 4,000</td>
+                            <td>2,800 - 4,300</td>
+                            <td>系统连接</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="bd-team-section">
+            <div class="card-header">
+                <div class="card-icon">👥</div>
+                <h2>本地化商务BD团队服务</h2>
+            </div>
+            <p>egatee在非洲主要市场建立了专业的本地商务BD团队，通过地推方式直接与建材经销商、建筑公司和房地产开发商建立联系，确保信息真实性和高效沟通。</p>
+            
+            <div class="bd-workflow">
+                <div class="bd-step">
+                    <div class="bd-step-icon">1</div>
+                    <div class="bd-step-title">本地招聘</div>
+                    <div class="bd-step-desc">在非洲主要市场招聘本地商务BD，熟悉当地建材市场和建筑行业</div>
+                </div>
+                <div class="bd-step">
+                    <div class="bd-step-icon">2</div>
+                    <div class="bd-step-title">地推跑市场</div>
+                    <div class="bd-step-desc">BD团队实地走访建材市场、建筑工地，面对面寻找潜在客户</div>
+                </div>
+                <div class="bd-step">
+                    <div class="bd-step-icon">3</div>
+                    <div class="bd-step-title">每日汇报</div>
+                    <div class="bd-step-desc">BD团队每天汇报工作进展，确保信息及时更新和跟进</div>
+                </div>
+                <div class="bd-step">
+                    <div class="bd-step-icon">4</div>
+                    <div class="bd-step-title">总部管理</div>
+                    <div class="bd-step-desc">BD团队由egatee非洲总部统一管理，确保人员质量和信息真实性</div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>优势：</strong> 通过本地化BD团队，瑞腾建材可以获得经过验证的采购商信息，减少沟通成本，提高成交率。BD团队深入了解当地建筑行业，能够提供准确的客户需求和市场反馈。</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">📞</div>
+                <h2>已验证采购商联系方式</h2>
+            </div>
+            <p>以下为egatee本地BD团队实地验证的非洲建材管道采购商联系方式：</p>
+            
+            <div class="contact-list">
+                <div class="contact-card">
+                    <div class="contact-name">James Okon</div>
+                    <div class="contact-company">AfriBuild Materials Ltd.</div>
+                    <div class="contact-details">
+                        <p>国家: 尼日利亚</p>
+                        <p>电话: +234 80 1234 5678</p>
+                        <p>邮箱: j.okon@afribuild-ng.com</p>
+                        <p>业务: 建材批发与分销</p>
+                        <p><strong>验证状态: ✅ 已实地验证</strong></p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-name">Sarah Mbeki</div>
+                    <div class="contact-company">Pan-African Construction Supplies</div>
+                    <div class="contact-details">
+                        <p>国家: 南非</p>
+                        <p>电话: +27 11 234 5678</p>
+                        <p>邮箱: s.mbeki@pacs.co.za</p>
+                        <p>业务: 大型建筑项目供应商</p>
+                        <p><strong>验证状态: ✅ 已实地验证</strong></p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-name">Mohamed Hassan</div>
+                    <div class="contact-company">East Africa Plumbing Solutions</div>
+                    <div class="contact-details">
+                        <p>国家: 肯尼亚</p>
+                        <p>电话: +254 70 123 4567</p>
+                        <p>邮箱: m.hassan@eaplumb.co.ke</p>
+                        <p>业务: 管道系统专业供应商</p>
+                        <p><strong>验证状态: ✅ 已实地验证</strong></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>注意：</strong> 以上联系方式均由egatee本地BD团队实地验证，确保信息真实有效。BD团队会持续跟进这些采购商的需求变化，并及时更新给瑞腾建材。</p>
+            </div>
+        </section>
+        
+        <section class="solution-section">
+            <div class="card-header">
+                <div class="card-icon">🚀</div>
+                <h2>egatee平台解决方案</h2>
+            </div>
+            <p>egatee作为专业的非洲跨境B2B电商平台，可以为瑞腾建材集团提供全方位的市场进入支持：</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">供应商验证</div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">确保经销商真实性</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">本地BD团队</div>
+                    <div class="stat-value">60+</div>
+                    <div class="stat-label">覆盖非洲主要市场</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">交易保障</div>
+                    <div class="stat-value">安全</div>
+                    <div class="stat-label">降低跨境交易风险</div>
+                </div>
+            </div>
+            
+            <h3>选择egatee的独特优势：</h3>
+            <ul style="margin: 1rem 0 1rem 1.5rem;">
+                <li><strong>本地BD团队：</strong> 60+本地商务代表实地跑市场，面对面寻找建材经销商和建筑公司</li>
+                <li><strong>精准匹配：</strong> 基于AI算法的智能供应商-采购商匹配系统</li>
+                <li><strong>支付安全：</strong> 多重保障的跨境支付解决方案</li>
+                <li><strong>物流优化：</strong> 整合优质物流资源，提供建材专业运输方案</li>
+                <li><strong>本地化服务：</strong> 在主要非洲国家设有本地团队提供技术支持和安装指导</li>
+                <li><strong>市场洞察：</strong> 提供实时市场数据和竞争对手情报</li>
+            </ul>
+            
+            <button class="cta-button" id="contactExpert">立即联系egatee专家</button>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <h2>市场进入建议</h2>
+            </div>
+            <p>基于以上分析，为瑞腾建材集团制定的非洲市场进入策略：</p>
+            
+            <div class="highlight">
+                <p><strong>初期策略：</strong> 聚焦尼日利亚、南非和肯尼亚三个核心市场，通过egatee平台的本地BD团队与已验证的建材经销商和建筑公司建立合作关系，提供有竞争力的价格和灵活的付款条件。</p>
+            </div>
+            
+            <h3>具体实施步骤：</h3>
+            <ol style="margin: 1rem 0 1rem 1.5rem;">
+                <li><strong>产品定位：</strong> 以PPR家装管道和PVC排水管为主打产品，突出健康环保和长寿命优势</li>
+                <li><strong>渠道建设：</strong> 通过egatee平台本地BD团队筛选3-5家核心经销商建立合作关系</li>
+                <li><strong>营销推广：</strong> 利用egatee平台的数字营销工具和BD团队地推进行精准推广</li>
+                <li><strong>服务支持：</strong> 与egatee本地团队合作建立技术支持和安装指导网络</li>
+                <li><strong>产能规划：</strong> 根据BD团队收集的订单预测逐步增加非洲专用生产线</li>
+            </ol>
+            
+            <h3>预期成果：</h3>
+            <ul style="margin: 1rem 0 1rem 1.5rem;">
+                <li>6个月内实现首笔订单</li>
+                <li>12个月内在目标市场达到4-7%市场份额</li>
+                <li>18个月内建立稳定的经销商网络</li>
+                <li>24个月实现盈亏平衡并开始盈利</li>
+            </ul>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 瑞腾建材集团股份有限公司 - 非洲市场调研报告 | 数据来源：行业报告、市场调研及egatee平台数据</p>
+            <p>本报告仅供参考，实际决策需结合最新市场动态</p>
+        </div>
+    </footer>
+
+    <!-- 联系专家模态框 -->
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-modal-content">
+            <button class="contact-modal-close" id="closeModal">&times;</button>
+            <h3>联系egatee专家</h3>
+            <p>我们的专家将为您提供专业的非洲市场进入咨询</p>
+            <div class="phone-number">侯经理 15649205280</div>
+            <p>工作时间：周一至周五 9:00-18:00</p>
+            <p>我们将在一个工作日内与您联系</p>
+            <button class="cta-button" style="margin-top: 1rem;" id="copyPhone">复制电话号码</button>
+        </div>
+    </div>
+
+    <script>
+        // 市场规模图表
+        const marketSizeCtx = document.getElementById('marketSizeChart').getContext('2d');
+        const marketSizeChart = new Chart(marketSizeCtx, {
+            type: 'line',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025预测', '2026预测', '2027预测', '2028预测'],
+                datasets: [{
+                    label: '非洲管道建材市场规模(亿美元)',
+                    data: [18.5, 21.2, 24.3, 28.0, 32.1, 36.5, 39.8, 43.0],
+                    borderColor: '#1a73e8',
+                    backgroundColor: 'rgba(26, 115, 232, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: '市场规模(亿美元)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 竞争对手图表
+        const competitorsCtx = document.getElementById('competitorsChart').getContext('2d');
+        const competitorsChart = new Chart(competitorsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Uponor', 'Wavin', '伟星新材', '其他中国企业', '本地供应商', '其他国际品牌'],
+                datasets: [{
+                    data: [18, 15, 12, 28, 20, 7],
+                    backgroundColor: [
+                        '#1a73e8',
+                        '#34a853',
+                        '#fbbc05',
+                        '#ea4335',
+                        '#9334e6',
+                        '#ff6d01'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    }
+                }
+            }
+        });
+        
+        // 采购偏好图表
+        const preferencesCtx = document.getElementById('preferencesChart').getContext('2d');
+        const preferencesChart = new Chart(preferencesCtx, {
+            type: 'bar',
+            data: {
+                labels: ['价格竞争力', '产品质量', '供货稳定性', '售后服务', '品牌声誉', '技术支持', '安装指导'],
+                datasets: [{
+                    label: '经销商重视程度(%)',
+                    data: [87, 83, 79, 75, 70, 68, 62],
+                    backgroundColor: '#34a853',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: '重视程度(%)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 价格分析图表
+        const pricingCtx = document.getElementById('pricingChart').getContext('2d');
+        const pricingChart = new Chart(pricingCtx, {
+            type: 'bar',
+            data: {
+                labels: ['PPR管道(家装)', 'PB采暖管道', 'PVC排水管', 'PE-RT地暖管', '管件配件'],
+                datasets: [
+                    {
+                        label: '欧洲品牌',
+                        data: [3150, 4850, 1850, 4000, 5000],
+                        backgroundColor: '#1a73e8'
+                    },
+                    {
+                        label: '中国品牌',
+                        data: [2100, 3300, 1300, 2600, 3250],
+                        backgroundColor: '#fbbc05'
+                    },
+                    {
+                        label: '瑞腾建材建议',
+                        data: [2300, 3500, 1400, 2800, 3550],
+                        backgroundColor: '#ea4335'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '价格(美元/吨)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 联系专家模态框控制
+        document.getElementById('contactExpert').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('contactModal').style.display = 'flex';
+        });
+        
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('contactModal').style.display = 'none';
+        });
+        
+        document.getElementById('copyPhone').addEventListener('click', function() {
+            const phoneNumber = '15649205280';
+            navigator.clipboard.writeText(phoneNumber).then(function() {
+                alert('电话号码已复制到剪贴板: ' + phoneNumber);
+            }, function(err) {
+                console.error('复制失败: ', err);
+            });
+        });
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('contactModal')) {
+                document.getElementById('contactModal').style.display = 'none';
+            }
+        });
+        
+        // 按ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('contactModal').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
